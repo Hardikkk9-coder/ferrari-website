@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scuderia Ferrari - F1 Experience</title>
+    <meta name="description"
+        content="Experience the passion and speed of Scuderia Ferrari. Check out the latest Ferrari F1 team merch and legacy.">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <!-- GSAP for scroll animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Model Viewer for 3D Objects -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">FERRARI</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#engineering">Engineering</a></li>
+                <li><a href="#about">The Team</a></li>
+                <li><a href="#merch">Merch</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Pinned GSAP Scroll Section -->
+        <div class="scroll-container" id="home">
+
+            <!-- Part 1: Hero Car coming out -->
+            <section class="hero-panel" id="hero-panel">
+                <!-- Background effect for depth -->
+                <div class="hero-bg-accent"></div>
+
+                <div class="hero-3d-scene">
+                    <div class="hero-text-container back-text">
+                        <h1 class="hero-title">SCUDERIA</h1>
+                    </div>
+
+                    <div class="gallery-frames" id="gallery-frames">
+                        <div class="frame frame-1">
+                            <img src="assets/ferrari_1950.png" alt="Ferrari 375 F1">
+                            <div class="frame-content">
+                                <h3>The 1950s</h3>
+                                <p>Front-engine dominance: The Ferrari 375 F1.</p>
+                            </div>
+                        </div>
+                        <div class="frame frame-2">
+                            <img src="assets/ferrari_1970.png" alt="Ferrari 312T">
+                            <div class="frame-content">
+                                <h3>1970s: The 312T Era</h3>
+                                <p>Iconic flat-12 engine bringing multiple championships.</p>
+                            </div>
+                        </div>
+                        <div class="frame frame-3">
+                            <img src="assets/ferrari_1980.png" alt="Ferrari Turbo">
+                            <div class="frame-content">
+                                <h3>1980s: Turbo Era</h3>
+                                <p>High raw power and the fiery 156/85.</p>
+                            </div>
+                        </div>
+                        <div class="frame frame-4">
+                            <img src="assets/ferrari_2000s.png" alt="Ferrari F2004">
+                            <div class="frame-content">
+                                <h3>2000s: The Schumacher Reign</h3>
+                                <p>The F2004 screaming V10 era that dominated Formula 1 completely.</p>
+                            </div>
+                        </div>
+                        <div class="frame frame-5">
+                            <img src="assets/ferrari_2010s.png" alt="Ferrari SF70H">
+                            <div class="frame-content">
+                                <h3>2010s: Hybrid Complexity</h3>
+                                <p>Transition to V6 Turbo Hybrids and intense technological battles.</p>
+                            </div>
+                        </div>
+                        <div class="frame frame-6">
+                            <img src="assets/ferrari_modern.png" alt="Ferrari F1-75">
+                            <div class="frame-content">
+                                <h3>Modern: Ground Effect</h3>
+                                <p>Ground-breaking aerodynamic rules and the F1-75.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-text-container front-text">
+                        <!-- Acts like the road/signal blocking the wheels initially -->
+                        <h1 class="hero-title">FERRARI</h1>
+                        <div class="signal-line"></div>
+                        <div class="signal-line"></div>
+                        <div class="signal-line"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Part 2: Camera shift to tyre -->
+            <section class="tyre-panel" id="engineering">
+                <img src="assets/ferrari_tyre.png" alt="Ferrari F1 Tyre" class="hero-tyre" id="hero-tyre">
+                <div class="tyre-text-container" id="tyre-text">
+                    <h2>Precision Engineering</h2>
+                    <p>Meticulously designed rubber compounding and aerodynamic forged magnesium rims to shave
+                        milliseconds off every lap.</p>
+                </div>
+                <!-- Dynamic accent lines -->
+                <div class="laser-line top-laser"></div>
+                <div class="laser-line bottom-laser"></div>
+            </section>
+        </div>
+
+        <!-- The rest of the site below the pinned section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2 class="animate-on-scroll">The Legacy</h2>
+                <p class="animate-on-scroll delay-1">Experience the passion, the speed, and the history of the most
+                    successful team in Formula 1.</p>
+                <div class="red-bar animate-on-scroll delay-2"></div>
+            </div>
+        </section>
+
+        <section id="merch" class="merch-section">
+            <h2 class="animate-on-scroll">Official Merch</h2>
+            <div class="merch-grid">
+                <div class="merch-item animate-on-scroll">
+                    <img src="assets/merch_shirt.png" alt="Ferrari Team T-Shirt" class="merch-img">
+                    <h3>Team T-Shirt</h3>
+                    <p class="price">$65.00</p>
+                    <button class="buy-btn">Add to Cart</button>
+                </div>
+                <div class="merch-item animate-on-scroll delay-1">
+                    <img src="assets/merch_cap.png" alt="Ferrari Classic Cap" class="merch-img">
+                    <h3>Classic Cap</h3>
+                    <p class="price">$40.00</p>
+                    <button class="buy-btn">Add to Cart</button>
+                </div>
+                <div class="merch-item animate-on-scroll delay-2">
+                    <img src="assets/merch_jacket.png" alt="Ferrari Team Jacket" class="merch-img">
+                    <h3>Team Jacket</h3>
+                    <p class="price">$150.00</p>
+                    <button class="buy-btn">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Scuderia Ferrari Fan Page</p>
+    </footer>
+
+    <script src="script.js?v=7"></script>
+</body>
+
+</html>

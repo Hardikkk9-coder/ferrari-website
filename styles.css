@@ -1,0 +1,501 @@
+:root {
+    --ferrari-red: #E32636;
+    --ferrari-dark-red: #9B0000;
+    --ferrari-white: #FFFFFF;
+    --ferrari-black: #000000;
+    --ferrari-dark-grey: #121212;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Hide scrollbar for cleaner look during GSAP pinning */
+    scrollbar-width: thin;
+    scrollbar-color: var(--ferrari-red) var(--ferrari-dark-grey);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--ferrari-black);
+    color: var(--ferrari-white);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Racing Sans One', sans-serif;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+    color: var(--ferrari-red);
+    text-transform: uppercase;
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(227, 38, 54, 0.4);
+}
+
+.logo {
+    font-size: 2.5rem;
+    color: var(--ferrari-red);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: var(--ferrari-white);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+}
+
+.nav-links a:hover {
+    color: var(--ferrari-red);
+}
+
+/* GSAP Scroll Container */
+.scroll-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* Will be pinned by GSAP */
+    background-color: var(--ferrari-black);
+    /* Solid black */
+    overflow: hidden;
+    perspective: 1000px;
+    /* Enable 3D perspective space */
+}
+
+/* Hero Panel */
+.hero-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.hero-bg-accent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(227, 38, 54, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* 3D Scene Sandwiching */
+.hero-3d-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+
+.hero-text-container {
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    /* Let dragging pass through to the 3D model! */
+}
+
+.back-text {
+    top: 20%;
+    z-index: 5;
+    /* Behind car */
+    transform: translateZ(-200px);
+    /* Pushed back in 3D space */
+}
+
+.front-text {
+    bottom: 5%;
+    z-index: 25;
+    /* In front of car */
+    transform: translateZ(100px);
+    /* Pulled forward */
+}
+
+.hero-title {
+    font-size: 11vw;
+    /* Huge fluid text */
+    color: var(--ferrari-white);
+    line-height: 0.85;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.back-text .hero-title {
+    color: rgba(255, 255, 255, 0.15);
+    /* Dimmer */
+}
+
+.front-text .hero-title {
+    text-shadow: 0 0 30px rgba(227, 38, 54, 0.4);
+    margin-bottom: 2rem;
+}
+
+/* Road/Signal styles for the front text */
+.signal-line {
+    width: 70%;
+    max-width: 600px;
+    height: 6px;
+    background: var(--ferrari-white);
+    margin-bottom: 1rem;
+    border-radius: 3px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.signal-line:nth-child(2) {
+    background: var(--ferrari-red);
+    box-shadow: 0 0 20px var(--ferrari-red);
+    width: 60%;
+}
+
+.signal-line:nth-child(3) {
+    width: 50%;
+}
+
+/* Gallery Frames for new Animation */
+.gallery-frames {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 15;
+    perspective: 2000px;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+.frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30vw;
+    /* Slightly narrower for portrait/square look */
+    max-width: 400px;
+    height: 40vw;
+    /* Taller */
+    max-height: 550px;
+    /* Start far back and invisible */
+    transform: translate(-50%, -50%) translateZ(-1500px);
+    opacity: 0;
+    border-radius: 6px;
+    /* Sharper corners look more like physical photos */
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    /* Look like a white photo border */
+    will-change: transform, opacity;
+}
+
+.frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Removes weird empty space under images */
+    filter: brightness(0.6);
+}
+
+.frame-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+    opacity: 1;
+    /* ALWAY VISIBLE NOW */
+}
+
+.frame-content h3 {
+    font-size: 2rem;
+    color: var(--ferrari-red);
+    margin-bottom: 8px;
+    font-family: 'Racing Sans One', sans-serif;
+    letter-spacing: 1px;
+}
+
+.frame-content p {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    line-height: 1.4;
+}
+
+/* Tyre Panel */
+.tyre-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 5;
+    /* Behind hero panel, revealed as hero fades out */
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    overflow: hidden;
+    /* Opacity controlled completely by GSAP scrub timeline */
+}
+
+.hero-tyre {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    object-fit: contain;
+    transform: translateY(-50%);
+    mix-blend-mode: screen;
+}
+
+.tyre-text-container {
+    position: relative;
+    left: 10%;
+    max-width: 600px;
+    z-index: 30;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.tyre-text-container h2 {
+    font-size: 4.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 20px rgba(227, 38, 54, 0.4);
+}
+
+.tyre-text-container p {
+    font-size: 1.6rem;
+    color: #e0e0e0;
+    line-height: 1.6;
+    letter-spacing: 1px;
+}
+
+.laser-line {
+    position: absolute;
+    left: -100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ferrari-red), transparent);
+    width: 200%;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.top-laser {
+    top: 30%;
+    transform: rotate(-5deg);
+}
+
+.bottom-laser {
+    bottom: 30%;
+    transform: rotate(5deg);
+}
+
+/* Static Sections Below */
+section {
+    padding: 120px 10%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* About Section */
+.about-section {
+    background-color: var(--ferrari-dark-grey);
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    border-top: 1px solid rgba(227, 38, 54, 0.2);
+}
+
+.about-content p {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    max-width: 800px;
+    color: #cccccc;
+    margin-bottom: 2rem;
+}
+
+.red-bar {
+    width: 100px;
+    height: 8px;
+    background-color: var(--ferrari-red);
+    border-radius: 4px;
+}
+
+/* Merch Section */
+.merch-section {
+    background: var(--ferrari-black);
+    text-align: center;
+}
+
+.merch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.merch-item {
+    background: rgba(26, 26, 26, 0.4);
+    padding: 2.5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(227, 38, 54, 0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    backdrop-filter: blur(10px);
+}
+
+.merch-item:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(227, 38, 54, 0.3);
+    border-color: var(--ferrari-red);
+}
+
+.merch-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.3s ease, filter 0.3s ease;
+    filter: brightness(0.9);
+}
+
+.merch-item:hover .merch-img {
+    border-color: var(--ferrari-red);
+    filter: brightness(1.1);
+}
+
+.merch-item h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    color: var(--ferrari-white);
+}
+
+.merch-item .price {
+    color: var(--ferrari-red);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+.buy-btn {
+    background: transparent;
+    color: var(--ferrari-red);
+    border: 2px solid var(--ferrari-red);
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    width: 100%;
+    letter-spacing: 1px;
+}
+
+.buy-btn:hover {
+    background: var(--ferrari-red);
+    color: var(--ferrari-white);
+    box-shadow: 0 0 15px rgba(227, 38, 54, 0.5);
+}
+
+/* Scroll Animations */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 {
+    transition-delay: 0.2s;
+}
+
+.delay-2 {
+    transition-delay: 0.4s;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem;
+    background: var(--ferrari-black);
+    border-top: 1px solid rgba(227, 38, 54, 0.3);
+    color: #888;
+}
+
+@media (max-width: 1024px) {
+    .tyre-text-container h2 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    section {
+        padding: 80px 5%;
+    }
+
+    .tyre-text-container {
+        left: 5%;
+    }
+}
